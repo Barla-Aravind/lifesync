@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeSync - Professional Fitness Coach</title>
+    <style>
+        /* ============================================
+           🎨 SOFT DARK PROFESSIONAL DESIGN SYSTEM
+           ============================================ */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* 🎨 SOFT DARK COLOR PALETTE */
+            --primary-bg: #1a1a2e;
+            --secondary-bg: #16213e;
+            --tertiary-bg: #0f3460;
+            --card-bg: #1e1e3f;
+            
+            --text-primary: #e8e8f0;
+            --text-secondary: #a8a8c0;
+            --text-muted: #7a7a8c;
+            
+            /* Accent Colors (Service-Specific) */
+            --accent-workout: #5b7cff;      /* Soft Blue - Energy */
+            --accent-nutrition: #d897ff;    /* Soft Purple - Wellness */
+            --accent-productivity: #4dd0e1; /* Soft Cyan - Focus */
+            --accent-gamification: #ffb74d; /* Soft Amber - Achievement */
+            
+            --accent-success: #66bb6a;      /* Soft Green */
+            --accent-warning: #ffa726;      /* Soft Orange */
+            --accent-error: #ef5350;        /* Soft Red */
+            
+            --border-light: #2d2d4a;
+            --border-medium: #3a3a5a;
+            
+            /* Spacing Grid (8px base) */
+            --sp-xs: 4px;
+            --sp-sm: 8px;
+            --sp-md: 16px;
+            --sp-lg: 24px;
+            --sp-xl: 32px;
+            --sp-2xl: 48px;
+            
+            /* Typography */
+            --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'Berkeley Mono', 'Monaco', monospace;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 24px;
+            --font-size-3xl: 32px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            
+            /* Animations */
+            --duration-fast: 150ms;
+            --duration-base: 300ms;
+            --duration-slow: 500ms;
+            --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 100%);
+            color: var(--text-primary);
+            font-family: var(--font-primary);
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+            overflow: hidden;
+        }
+
+        /* ============================================
+           📐 LAYOUT - FLEX GRID SYSTEM
+           ============================================ */
+
+        .container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 280px;
+            background: var(--card-bg);
+            border-right: 1px solid var(--border-light);
+            padding: var(--sp-xl);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--sp-xl);
+            display: flex;
+            align-items: center;
+            gap: var(--sp-md);
+            color: var(--accent-workout);
+            background: linear-gradient(135deg, var(--accent-workout), var(--accent-nutrition));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-sm);
+            flex: 1;
+        }
+
+        .nav-item {
+            padding: var(--sp-md) var(--sp-lg);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all var(--duration-base) var(--ease-smooth);
+            border: 2px solid transparent;
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-medium);
+            display: flex;
+            align-items: center;
+            gap: var(--sp-md);
+            color: var(--text-secondary);
+            animation: slideInFromLeft 0.4s var(--ease-smooth);
+        }
+
+        @keyframes slideInFromLeft {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .nav-item:hover {
+            background: var(--tertiary-bg);
+            color: var(--accent-workout);
+            border-left: 3px solid var(--accent-workout);
+            padding-left: calc(var(--sp-lg) - 3px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(91, 124, 255, 0.15), rgba(216, 151, 255, 0.15));
+            color: var(--accent-workout);
+            border-left: 3px solid var(--accent-workout);
+            padding-left: calc(var(--sp-lg) - 3px);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        /* ============================================
+           🎬 ANIMATIONS
+           ============================================ */
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: var(--sp-lg);
+            margin-bottom: var(--sp-lg);
+            transition: all var(--duration-base) var(--ease-smooth);
+            backdrop-filter: blur(10px);
+            animation: fadeInScale 0.5s var(--ease-smooth);
+        }
+
+        .card:hover {
+            border-color: var(--border-medium);
+            box-shadow: 0 10px 30px rgba(91, 124, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s var(--ease-smooth);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes statsPopIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) translateY(10px);
+            }
+            60% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .stat-card {
+            animation: statsPopIn 0.6s var(--ease-bounce);
+        }
+
+        @keyframes progressFill {
+            from {
+                width: 0%;
+                opacity: 0;
+            }
+            to {
+                width: var(--progress, 50%);
+                opacity: 1;
+            }
+        }
+
+        .progress-bar {
+            animation: progressFill 0.8s ease-out;
+        }
+
+        @keyframes imageZoomHover {
+            from {
+                transform: scale(1);
+            }
+            to {
+                transform: scale(1.1);
+            }
+        }
+
+        .image-item {
+            cursor: pointer;
+            transition: all var(--duration-base) var(--ease-smooth);
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .image-item:hover {
+            box-shadow: 0 10px 30px rgba(91, 124, 255, 0.2);
+            animation: imageZoomHover var(--duration-base) var(--ease-smooth);
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--duration-base) var(--ease-smooth);
+        }
+
+        .image-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.7), rgba(22, 33, 62, 0.7));
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            padding: var(--sp-xl) var(--sp-2xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            background: linear-gradient(135deg, var(--accent-workout), var(--accent-nutrition));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--sp-2xl);
+        }
+
+        /* ============================================
+           🎨 PROFESSIONAL COMPONENTS
+           ============================================ */
+
+        /* STAT CARDS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--sp-lg);
+            margin-bottom: var(--sp-2xl);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(91, 124, 255, 0.1), rgba(216, 151, 255, 0.1));
+            border: 2px solid var(--accent-workout);
+            border-radius: 16px;
+            padding: var(--sp-lg);
+            text-align: center;
+            transition: all var(--duration-base) var(--ease-smooth);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(91, 124, 255, 0.2);
+            border-color: var(--accent-nutrition);
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: var(--font-weight-bold);
+            color: var(--accent-workout);
+            margin-bottom: var(--sp-sm);
+        }
+
+        .stat-label {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            font-weight: var(--font-weight-medium);
+        }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            background: var(--tertiary-bg);
+            border-radius: 12px;
+            height: 12px;
+            overflow: hidden;
+            margin: var(--sp-lg) 0;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--accent-workout), var(--accent-nutrition));
+            height: 100%;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(91, 124, 255, 0.4);
+        }
+
+        /* IMAGES WITH BACKGROUND */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: var(--sp-lg);
+            margin: var(--sp-lg) 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            aspect-ratio: 1;
+            border: 1px solid var(--border-light);
+            animation: fadeInScale 0.5s var(--ease-smooth);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--duration-base) var(--ease-smooth);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.7) 100%);
+            color: white;
+            padding: var(--sp-md);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-semibold);
+            opacity: 0;
+            transition: opacity var(--duration-base) var(--ease-smooth);
+        }
+
+        .gallery-item:hover .gallery-label {
+            opacity: 1;
+        }
+
+        /* FORM ELEMENTS */
+        .form-group {
+            margin-bottom: var(--sp-lg);
+        }
+
+        label {
+            display: block;
+            margin-bottom: var(--sp-sm);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            font-size: var(--font-size-sm);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: var(--sp-md) var(--sp-lg);
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: var(--font-size-base);
+            font-family: var(--font-primary);
+            transition: all var(--duration-base) var(--ease-smooth);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-workout);
+            background: var(--primary-bg);
+            box-shadow: 0 0 0 3px rgba(91, 124, 255, 0.2);
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: var(--sp-md) var(--sp-lg);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: var(--font-weight-semibold);
+            transition: all var(--duration-base) var(--ease-smooth);
+            display: inline-block;
+            font-size: var(--font-size-base);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-workout), var(--accent-nutrition));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(91, 124, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--tertiary-bg);
+            border-color: var(--border-medium);
+        }
+
+        .btn-logout {
+            background: var(--accent-error);
+            color: white;
+        }
+
+        .btn-logout:hover {
+            box-shadow: 0 10px 20px rgba(239, 83, 80, 0.3);
+        }
+
+        /* SUCCESS MESSAGE */
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--accent-success), var(--accent-workout));
+            color: white;
+            padding: var(--sp-lg) var(--sp-xl);
+            border-radius: 12px;
+            font-weight: var(--font-weight-semibold);
+            z-index: 2000;
+            animation: slideInFromTop 0.3s var(--ease-smooth);
+        }
+
+        @keyframes slideInFromTop {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* ============================================
+           🏥 SHIFT COACH SPECIFIC STYLES
+           ============================================ */
+
+        .shift-plan {
+            background: linear-gradient(135deg, rgba(91, 124, 255, 0.1), rgba(77, 208, 225, 0.1));
+            border: 2px solid var(--accent-productivity);
+            border-radius: 12px;
+            padding: var(--sp-lg);
+            margin-bottom: var(--sp-lg);
+        }
+
+        .shift-plan h4 {
+            color: var(--accent-workout);
+            margin-bottom: var(--sp-md);
+            font-size: var(--font-size-xl);
+        }
+
+        .meal-timeline {
+            position: relative;
+            padding-left: var(--sp-xl);
+        }
+
+        .meal-item {
+            display: flex;
+            gap: var(--sp-lg);
+            padding-bottom: var(--sp-lg);
+            border-bottom: 1px solid var(--border-light);
+            animation: fadeInScale 0.5s var(--ease-smooth);
+        }
+
+        .meal-item:last-child {
+            border-bottom: none;
+        }
+
+        .meal-time {
+            font-weight: var(--font-weight-bold);
+            color: var(--accent-nutrition);
+            min-width: 50px;
+        }
+
+        .meal-name {
+            color: var(--text-primary);
+        }
+
+        .meal-tips {
+            background: var(--tertiary-bg);
+            border-left: 4px solid var(--accent-warning);
+            padding: var(--sp-lg);
+            border-radius: 8px;
+            margin-top: var(--sp-lg);
+        }
+
+        /* ============================================
+           📱 RESPONSIVE DESIGN
+           ============================================ */
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                overflow-x: auto;
+                padding: var(--sp-lg);
+            }
+
+            .nav-menu {
+                flex-direction: row;
+                gap: var(--sp-lg);
+            }
+
+            .content {
+                padding: var(--sp-lg);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .image-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* SCROLLBAR STYLING */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-light);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--border-medium);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="logo">
+                🏋️ LifeSync
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-item active" onclick="switchTab('overview')">
+                    <span class="nav-icon">📊</span>
+                    <span>Overview</span>
+                </div>
+                <div class="nav-item" onclick="switchTab('workouts')">
+                    <span class="nav-icon">💪</span>
+                    <span>Workouts</span>
+                </div>
+                <div class="nav-item" onclick="switchTab('nutrition')">
+                    <span class="nav-icon">🥗</span>
+                    <span>Nutrition</span>
+                </div>
+                <div class="nav-item" onclick="switchTab('shift-coach')">
+                    <span class="nav-icon">🏥</span>
+                    <span>Shift Coach</span>
+                </div>
+                <div class="nav-item" onclick="switchTab('gamification')">
+                    <span class="nav-icon">🎮</span>
+                    <span>Gamification</span>
+                </div>
+            </nav>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- HEADER -->
+            <div class="header">
+                <h1 id="section-title">Overview</h1>
+                <button class="btn btn-logout" onclick="logout()">Logout</button>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="content">
+                <!-- OVERVIEW TAB -->
+                <div id="overview" class="tab-content active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="level-display">1</div>
+                            <div class="stat-label">Level</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="xp-display">0</div>
+                            <div class="stat-label">Total XP</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="streak-display">0</div>
+                            <div class="stat-label">🔥 Streak</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="rank-display">Novice</div>
+                            <div class="stat-label">Rank</div>
+                        </div>
+                    </div>
+
+                    <!-- FITNESS MOTIVATION AT TOP -->
+                    <div class="card">
+                        <h3 style="font-size: var(--font-size-3xl); color: var(--accent-workout); letter-spacing: 1px;">💪 FITNESS MOTIVATION</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--sp-lg); font-size: var(--font-size-lg);">Get inspired by these powerful fitness moments. Transform your body and mind today!</p>
+                        <div class="image-gallery">
+                            <div class="gallery-item">
+                                <img src="https://www.verywellfit.com/thmb/1fIJ6N0NZihSzfJ_mD6zVA0i9kQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/3498487-GettyImages-1294920516-603154e9c7a14fcc8ecb5dd94e7ab508.jpg" alt="Gym Workout">
+                                <div class="gallery-label">💪 Get Strong</div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://static.vecteezy.com/system/resources/previews/012/768/071/large_2x/closeup-of-kilogram-dumbbells-placed-on-a-dumbbell-rack-at-the-gym-weight-training-equipment-free-photo.jpg" alt="Dumbbells">
+                                <div class="gallery-label">🏋️ Build Muscle</div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://images.squarespace-cdn.com/content/v1/5cc329d6904cd40001ed2289/1581771734148-1S0G0PHMVS2P2N7MH239/Coach%20%20Barclay_Page_09.jpg" alt="Strength">
+                                <div class="gallery-label">⚡ Train Hard</div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://cdn.prod.website-files.com/66c501d753ae2a8c705375b6/67fe062a773a42228797b3f5_67ed7e1f7c2418ac4203b510_AF_HERO_30MinTreadmillWorkout-1024x683.jpeg" alt="Cardio">
+                                <div class="gallery-label">🏃 Stay Fit</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SHIFT COACH SECTION -->
+                    <div class="card">
+                        <h3 style="font-size: var(--font-size-2xl); color: var(--accent-productivity); text-transform: uppercase; letter-spacing: 1px;">🏥 SHIFT NUTRITION COACH</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--sp-md); font-size: var(--font-size-lg);">Personalized for Your Schedule</p>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--sp-md); font-size: var(--font-size-base);">
+                            LifeSync optimizes your nutrition based on your work shift (Day, Evening, or Night). Get evidence-based meal timing and food recommendations to maintain energy, metabolism, and health during irregular work hours.
+                        </p>
+                        <p style="color: var(--text-secondary); font-size: var(--font-size-base);">
+                            ✅ Day Shift? Get energizing breakfasts and steady lunch/dinner plans | ✅ Evening Shift? Pre-shift meal strategy | ✅ Night Shift? Light meals to support sleep quality
+                        </p>
+                        <button class="btn btn-primary" style="margin-top: var(--sp-lg);" onclick="switchTab('shift-coach')">Explore Shift Plans →</button>
+                    </div>
+
+                    <!-- WORKOUTS SERVICE -->
+                    <div class="card">
+                        <h3 style="font-size: var(--font-size-2xl); color: var(--accent-workout); text-transform: uppercase; letter-spacing: 1px;">💪 WORKOUTS</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--sp-md); font-size: var(--font-size-lg);">Track, Build & Achieve Your Goals</p>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--sp-md); font-size: var(--font-size-base);">
+                            Log every exercise, set personal targets, and track your progress with our gamified workout system. Build custom routines, monitor reps/weight, and unlock achievements as you crush your fitness goals.
+                        </p>
+                        <div style="background: var(--tertiary-bg); border-left: 4px solid var(--accent-workout); padding: var(--sp-lg); border-radius: 8px; margin: var(--sp-lg) 0;">
+                            <p style="color: var(--text-primary); margin-bottom: var(--sp-md);"><strong>💡 How it works:</strong></p>
+                            <ul style="margin-left: var(--sp-lg); color: var(--text-secondary); font-size: var(--font-size-sm);">
+                                <li style="margin-bottom: var(--sp-sm);">📊 Log exercises: Bench Press, Squats, Pull-ups with reps & weight</li>
+                                <li style="margin-bottom: var(--sp-sm);">🎯 Set personal targets: Define your goals (strength, endurance, muscle gain)</li>
+                                <li style="margin-bottom: var(--sp-sm);">📈 Track progress: Weekly analytics and performance trends</li>
+                                <li style="margin-bottom: var(--sp-sm);">🏆 Earn XP & Badges: Unlock achievements for consistency</li>
+                                <li>🔥 Build streaks: Daily workout motivation with visual streak counter</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary" style="margin-top: var(--sp-lg);" onclick="switchTab('workouts')">Start Tracking Workouts →</button>
+                    </div>
+
+                    <!-- NUTRITION SERVICE -->
+                    <div class="card">
+                        <h3 style="font-size: var(--font-size-2xl); color: var(--accent-nutrition); text-transform: uppercase; letter-spacing: 1px;">🥗 NUTRITION</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--sp-md); font-size: var(--font-size-lg);">Smart Meal Planning & Macro Tracking</p>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--sp-md); font-size: var(--font-size-base);">
+                            Plan meals that match your fitness goals. Track Protein, Carbs, and Fats in real-time. Get personalized nutrition recommendations based on your workout intensity and shift schedule.
+                        </p>
+                        <div style="background: var(--tertiary-bg); border-left: 4px solid var(--accent-nutrition); padding: var(--sp-lg); border-radius: 8px; margin: var(--sp-lg) 0;">
+                            <p style="color: var(--text-primary); margin-bottom: var(--sp-md);"><strong>💡 How it works:</strong></p>
+                            <ul style="margin-left: var(--sp-lg); color: var(--text-secondary); font-size: var(--font-size-sm);">
+                                <li style="margin-bottom: var(--sp-sm);">🍽️ Log meals: Record what you eat with macro breakdown</li>
+                                <li style="margin-bottom: var(--sp-sm);">📊 Track macros: Monitor Protein (build muscle), Carbs (energy), Fats (hormones)</li>
+                                <li style="margin-bottom: var(--sp-sm);">💪 Align with workouts: Nutrition recommendations based on your workout log</li>
+                                <li style="margin-bottom: var(--sp-sm);">🏥 Shift-optimized: Different macro ratios for Day/Evening/Night shifts</li>
+                                <li>🎯 Daily insights: See if you're hitting your macro targets</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary" style="margin-top: var(--sp-lg);" onclick="switchTab('nutrition')">Plan Your Meals →</button>
+                    </div>
+
+                    <!-- GAMIFICATION SERVICE -->
+                    <div class="card">
+                        <h3 style="font-size: var(--font-size-2xl); color: var(--accent-gamification); text-transform: uppercase; letter-spacing: 1px;">🎮 GAMIFICATION</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--sp-md); font-size: var(--font-size-lg);">Level Up Your Fitness Journey</p>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--sp-md); font-size: var(--font-size-base);">
+                            Transform your fitness journey into an RPG. Earn XP for workouts & meals, unlock ranks (Novice → Engineer → Architect), collect badges, and compete on leaderboards. Stay motivated with real gamified rewards.
+                        </p>
+                        <div style="background: var(--tertiary-bg); border-left: 4px solid var(--accent-gamification); padding: var(--sp-lg); border-radius: 8px; margin: var(--sp-lg) 0;">
+                            <p style="color: var(--text-primary); margin-bottom: var(--sp-md);"><strong>💡 How it works:</strong></p>
+                            <ul style="margin-left: var(--sp-lg); color: var(--text-secondary); font-size: var(--font-size-sm);">
+                                <li style="margin-bottom: var(--sp-sm);">⭐ XP System: +50 XP per workout, +30 XP per meal logged</li>
+                                <li style="margin-bottom: var(--sp-sm);">🏆 Rank Progression: 5 levels (Novice → Junior → Senior → Tech Lead → Architect)</li>
+                                <li style="margin-bottom: var(--sp-sm);">🎖️ Badges: "5 Workout Hero", "Streak Master", "Level 10 Legend"</li>
+                                <li style="margin-bottom: var(--sp-sm);">🔥 Streak Bonus: +10 XP for daily consistency (lose at 0 workouts)</li>
+                                <li>🏅 Leaderboards: Compete with friends (coming soon)</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary" style="margin-top: var(--sp-lg);" onclick="switchTab('gamification')">View Your Rank →</button>
+                    </div>
+
+                    <div class="card">
+                        <h3>📊 XP Progress to Next Level</h3>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="xp-bar" style="width: 0%;"></div>
+                        </div>
+                        <p style="font-size: var(--font-size-sm); color: var(--text-secondary); margin-top: var(--sp-lg);"><span id="xp-current">0</span> / 500 XP to next level</p>
+                    </div>
+                </div>
+
+                <!-- WORKOUTS TAB -->
+                <div id="workouts" class="tab-content">
+                    <div class="card">
+                        <h3>💪 Popular Exercises</h3>
+                        <div class="image-gallery">
+                            <div class="gallery-item">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS67gkUaRaJtOoyh6Nl1bgvzYKzKM6YaCNk7w&s" alt="Bench Press">
+                                <div class="gallery-label">🏋️ Bench Press</div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEZXsIoQx_AZnwIUsL6SR7Tn2Wbb6R-7BsLQ&s" alt="Dumbbells">
+                                <div class="gallery-label">🏃 Dumbbells</div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://hips.hearstapps.com/hmg-prod/images/back-squat-1662030023.jpg?resize=980:*" alt="Squat">
+                                <div class="gallery-label">💪 Squats</div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3iOyTooanX4pIPSfYZ1ktA3ZfAeFCOmE1fg&s" alt="Pullups">
+                                <div class="gallery-label">⬆️ Pull-ups</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>📝 Log Your Workout</h3>
+                        <div class="form-group">
+                            <label>Exercise Name</label>
+                            <input type="text" id="exercise-name" placeholder="e.g., Bench Press">
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-lg);">
+                            <div class="form-group">
+                                <label>Reps</label>
+                                <input type="number" id="exercise-reps" placeholder="8" min="1">
+                            </div>
+                            <div class="form-group">
+                                <label>Weight (lbs)</label>
+                                <input type="number" id="exercise-weight" placeholder="185" min="0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>RPE (1-10)</label>
+                            <input type="number" id="exercise-rpe" placeholder="8" min="1" max="10">
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="logWorkout()">✨ Log Workout</button>
+                    </div>
+                </div>
+
+                <!-- NUTRITION TAB -->
+                <div id="nutrition" class="tab-content">
+                    <div class="card">
+                        <h3>🥗 Healthy Foods & Meals</h3>
+                        <div class="image-gallery">
+                            <div class="gallery-item">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuS0Qb4TOUTVoLF_pjOuE3NosuBNyw3Ob78g&s" alt="Breakfast">
+                                <div class="gallery-label">🥐 Breakfast</div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://images.immediate.co.uk/production/volatile/sites/30/2023/02/High-protein-foods-268221e.jpg" alt="Protein">
+                                <div class="gallery-label">🍗 Protein</div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://www.allrecipes.com/thmb/XgWHycCFMP4eAvMfKXnX3pzC_DA=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/ALR-14452-green-salad-VAT-hero-4x3-22eb1ac6ccd14e5bacf18841b9672313.jpg" alt="Salad">
+                                <div class="gallery-label">🥗 Salad</div>
+                            </div>
+                            <div class="gallery-item">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL5CfX37fsRONXICwo3Oce2aM5WcA0I75HrA&s" alt="Smoothie">
+                                <div class="gallery-label">🧃 Smoothie</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>📝 Log Your Meal</h3>
+                        <div class="form-group">
+                            <label>Meal Name</label>
+                            <input type="text" id="meal-name" placeholder="e.g., Grilled Chicken & Rice">
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--sp-md);">
+                            <div class="form-group">
+                                <label>Protein (g)</label>
+                                <input type="number" id="meal-protein" placeholder="30" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Carbs (g)</label>
+                                <input type="number" id="meal-carbs" placeholder="50" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Fats (g)</label>
+                                <input type="number" id="meal-fats" placeholder="15" min="0">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="logMeal()">✨ Log Meal</button>
+                    </div>
+                </div>
+
+                <!-- SHIFT COACH TAB -->
+                <div id="shift-coach" class="tab-content">
+                    <div class="card">
+                        <h3>🏥 Rotational Shift Nutrition Coach</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--sp-lg);">
+                            Optimize your nutrition based on your shift schedule. Evidence-based meal timing for day, evening, and night shift workers.
+                        </p>
+                    </div>
+
+                    <!-- DAY SHIFT -->
+                    <div class="shift-plan">
+                        <h4>☀️ Day Shift (06:00–18:00)</h4>
+                        <p style="font-size: var(--font-size-sm); color: var(--text-secondary); margin-bottom: var(--sp-lg);">Start your day strong with balanced meals. Focus on steady energy throughout work hours.</p>
+                        <div class="meal-timeline">
+                            <div class="meal-item">
+                                <span class="meal-time">06:00</span>
+                                <div class="meal-name"><strong>Breakfast</strong> - 2-3 idlis + sambar + 1 egg</div>
+                            </div>
+                            <div class="meal-item">
+                                <span class="meal-time">09:00</span>
+                                <div class="meal-name"><strong>Snack</strong> - Fruit + roasted chana</div>
+                            </div>
+                            <div class="meal-item">
+                                <span class="meal-time">12:30</span>
+                                <div class="meal-name"><strong>Lunch (Main)</strong> - 2 rotis + dal + sabzi + curd</div>
+                            </div>
+                            <div class="meal-item">
+                                <span class="meal-time">16:00</span>
+                                <div class="meal-name"><strong>Snack</strong> - Sprouts chaat</div>
+                            </div>
+                            <div class="meal-item">
+                                <span class="meal-time">19:30</span>
+                                <div class="meal-name"><strong>Dinner</strong> - 2 phulkas + paneer + salad</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EVENING SHIFT -->
+                    <div class="shift-plan">
+                        <h4>🌅 Evening Shift (14:00–23:00)</h4>
+                        <p style="font-size: var(--font-size-sm); color: var(--text-secondary); margin-bottom: var(--sp-lg);">Time your main meal before shift starts. Keep snacks light during evening work.</p>
+                        <div class="meal-timeline">
+                            <div class="meal-item">
+                                <span class="meal-time">09:00</span>
+                                <div class="meal-name"><strong>Brunch</strong> - Poha/upma with peanuts + curd</div>
+                            </div>
+                            <div class="meal-item">
+                                <span class="meal-time">13:00</span>
+                                <div class="meal-name"><strong>Pre-shift (Main)</strong> - 2-3 rotis + dal + leafy veg + salad</div>
+                            </div>
+                            <div class="meal-item">
+                                <span class="meal-time">17:00</span>
+                                <div class="meal-name"><strong>Snack</strong> - Fruit + nuts/makhana</div>
+                            </div>
+                            <div class="meal-item">
+                                <span class="meal-time">21:00</span>
+                                <div class="meal-name"><strong>Late Snack (Light)</strong> - Tomato soup + paneer</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NIGHT SHIFT -->
+                    <div class="shift-plan">
+                        <h4>🌙 Night Shift (18:00–06:00)</h4>
+                        <p style="font-size: var(--font-size-sm); color: var(--text-secondary); margin-bottom: var(--sp-lg);">Eat your main meal BEFORE shift. Use light snacks to maintain energy. Avoid heavy meals after midnight.</p>
+                        <div class="meal-timeline">
+                            <div class="meal-item">
+                                <span class="meal-time">17:00</span>
+                                <div class="meal-name"><strong>Pre-shift (Main)</strong> - 2 rotis + dal + sabzi + curd</div>
+                            </div>
+                            <div class="meal-item">
+                                <span class="meal-time">20:30</span>
+                                <div class="meal-name"><strong>Snack 1</strong> - Fruit + nuts</div>
+                            </div>
+                            <div class="meal-item">
+                                <span class="meal-time">23:30</span>
+                                <div class="meal-name"><strong>Light Night Meal</strong> - Veg pulao + raita</div>
+                            </div>
+                            <div class="meal-item">
+                                <span class="meal-time">03:00</span>
+                                <div class="meal-name"><strong>Snack 2 (Very Light)</strong> - Roasted chana/makhana</div>
+                            </div>
+                            <div class="meal-item">
+                                <span class="meal-time">06:30</span>
+                                <div class="meal-name"><strong>Pre-sleep</strong> - Haldi milk (low sugar) + dates</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SHIFT TIPS -->
+                    <div class="meal-tips">
+                        <h4 style="color: var(--accent-warning); margin-bottom: var(--sp-md);">💡 Expert Tips for Shift Success</h4>
+                        <ul style="margin-left: var(--sp-lg); color: var(--text-secondary); font-size: var(--font-size-sm);">
+                            <li style="margin-bottom: var(--sp-sm);">✅ Eat your main meal 2-3 hours BEFORE shift starts, not in the middle</li>
+                            <li style="margin-bottom: var(--sp-sm);">✅ Avoid caffeine 4-6 hours before your planned sleep time</li>
+                            <li style="margin-bottom: var(--sp-sm);">✅ Stay hydrated with 2-2.5 L of water per day</li>
+                            <li style="margin-bottom: var(--sp-sm);">✅ Pack meals from home to avoid high-sugar vending options</li>
+                            <li style="margin-bottom: var(--sp-sm);">✅ Include 2-3 servings of vegetables + 2 fruits daily</li>
+                            <li>❌ Avoid large, fatty, or spicy meals during night hours</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- GAMIFICATION TAB -->
+                <div id="gamification" class="tab-content">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="gam-level">1</div>
+                            <div class="stat-label">Level</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="gam-xp">0</div>
+                            <div class="stat-label">XP Points</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="gam-streak">0</div>
+                            <div class="stat-label">🔥 Streak</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>🏆 Rank: <span id="gam-rank">Novice Developer</span></h3>
+                        <p style="color: var(--text-secondary); margin-bottom: var(--sp-lg); font-size: var(--font-size-sm);">
+                            Progress through ranks: Novice Developer → Junior Engineer → Senior Engineer → Tech Lead → Architect
+                        </p>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="gam-xp-bar" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>🎖️ Achievements & Badges</h3>
+                        <div class="image-gallery">
+                            <div class="gallery-item" style="background: var(--tertiary-bg); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: var(--sp-md);">
+                                <div style="font-size: 48px;">💪</div>
+                                <p style="font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);">5 Workouts</p>
+                            </div>
+                            <div class="gallery-item" style="background: var(--tertiary-bg); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: var(--sp-md);">
+                                <div style="font-size: 48px;">🎯</div>
+                                <p style="font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);">Streak Master</p>
+                            </div>
+                            <div class="gallery-item" style="background: var(--tertiary-bg); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: var(--sp-md);">
+                                <div style="font-size: 48px;">🏆</div>
+                                <p style="font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);">Level 10</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS MESSAGE -->
+    <div class="success-message" id="success-msg"></div>
+
+    <script>
+        // ADD THIS AT THE START OF YOUR SCRIPT TAG (before API_BASE)
+        window.addEventListener('load', () => {
+            const user = localStorage.getItem('user');
+            if (!user) {
+                // Not logged in, redirect to login
+                window.location.href = 'login.html';
+                return;
+            }
+            // Parse user data
+            currentUser = JSON.parse(user);
+        });        
+        const API_BASE = 'http://localhost:8000';
+        let currentUser = JSON.parse(localStorage.getItem('user')) || { id: 1, username: 'test' };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUserDisplay();
+            loadDashboard();
+        });
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            
+            document.getElementById(tab).classList.add('active');
+            event.target.closest('.nav-item').classList.add('active');
+
+            const titles = {
+                overview: 'Overview',
+                workouts: 'Workouts',
+                nutrition: 'Nutrition',
+                'shift-coach': 'Shift Nutrition Coach',
+                gamification: 'Gamification'
+            };
+            document.getElementById('section-title').textContent = titles[tab];
+        }
+
+        function updateUserDisplay() {
+            // User info display logic
+        }
+
+        function loadDashboard() {
+            // Load dashboard data
+        }
+
+        function logWorkout() {
+            alert('✨ Workout logged successfully!');
+            document.getElementById('success-msg').textContent = '✨ Workout logged!';
+            document.getElementById('success-msg').classList.add('show');
+            setTimeout(() => document.getElementById('success-msg').classList.remove('show'), 3000);
+        }
+
+        function logMeal() {
+            alert('✨ Meal logged successfully!');
+            document.getElementById('success-msg').textContent = '✨ Meal logged!';
+            document.getElementById('success-msg').classList.add('show');
+            setTimeout(() => document.getElementById('success-msg').classList.remove('show'), 3000);
+        }
+
+        // REPLACE YOUR logout() FUNCTION WITH THIS:    
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html> 

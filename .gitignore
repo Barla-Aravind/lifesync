@@ -1,0 +1,16 @@
+node_modules/
+.env
+.DS_Store
+# --- AWS & System Config ---
+.bash_history
+.CFUserTextEncoding
+.DS_Store
+.gitconfig
+.lesshst
+.aws/
+# Append these lines to the bottom of your .gitignore file
+# Ignore Python cache files
+__pycache__/
+
+# Ignore generated logs
+airflow/logs/
